@@ -1,0 +1,14 @@
+.git
+.github
+reports
+dist
+tests
+docs
+iac
+redteam
+devsecops
+security
+**/__pycache__
+*.pyc
+.venv
+app/tests

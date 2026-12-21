@@ -1,0 +1,12 @@
+{
+  "_comment": "Time-boxed risk acceptances. A waived CVE does not block deployment until it expires. Every entry needs an owner, reason and expiry (RFC 3339).",
+  "exceptions": [
+    {
+      "id": "CVE-EXAMPLE-0000",
+      "package": "example",
+      "owner": "security-team",
+      "reason": "Template entry - shows the waiver format. Not a real CVE.",
+      "expires": "2026-01-31T00:00:00Z"
+    }
+  ]
+}

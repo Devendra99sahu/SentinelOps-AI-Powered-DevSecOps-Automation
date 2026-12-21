@@ -1,0 +1,14 @@
+[project]
+name = "agentic-devsecops-pipeline"
+version = "1.0.0"
+description = "Agentic AI DevSecOps & software supply-chain security pipeline (demo)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "app/tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.bandit]
+exclude_dirs = ["reports", ".venv"]

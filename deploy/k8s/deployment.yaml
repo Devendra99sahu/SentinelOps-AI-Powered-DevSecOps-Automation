@@ -1,0 +1,50 @@
+# Production deployment manifest for ShopLite.
+# The CI pipeline rewrites IMAGE_REF with the *signed digest* it just verified,
+# so the cluster can only ever run the exact bytes that passed the gate.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shoplite
+  namespace: shop
+  labels:
+    app: shoplite
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shoplite
+  template:
+    metadata:
+      labels:
+        app: shoplite
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: ghcr.io/devendra99sahu/agentic-devsecops-pipeline@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          ports:
+            - containerPort: 8080
+          securityContext:
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            privileged: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "name": "flask",
+      "version": "2.2.2"
+    },
+    {
+      "name": "werkzeug",
+      "version": "2.2.2"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.2"
+    },
+    {
+      "name": "requests",
+      "version": "2.25.1"
+    },
+    {
+      "name": "urllib3",
+      "version": "1.26.5"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Tooling for running the pipeline locally.
+-r requirements.txt
+bandit[sarif]>=1.7.9
+pytest>=8.0
+cryptography>=42.0
+# Optional extras (install if you want them):
+#   checkov          -> full IaC scanning (otherwise built-in mini-scanner is used)
+#   openai>=1.40     -> real LLM-powered triage / test generation (set OPENAI_API_KEY)

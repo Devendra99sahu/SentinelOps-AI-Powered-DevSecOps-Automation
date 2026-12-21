@@ -1,0 +1,30 @@
+# Optional: enforce "no signature, no run" INSIDE the cluster with the
+# Sigstore policy-controller (https://docs.sigstore.dev/policy-controller/overview/).
+#
+#   helm repo add sigstore https://sigstore.github.io/helm-charts
+#   helm install policy-controller -n cosign-system --create-namespace sigstore/policy-controller
+#   kubectl label namespace shop policy.sigstore.dev/include=true
+#   kubectl apply -f deploy/k8s/cluster-image-policy.yaml
+#
+# Any pod in the `shop` namespace whose image was not signed by THIS repo's
+# main-branch workflow (keyless, GitHub OIDC) and does not carry a CycloneDX
+# SBOM attestation is rejected at admission time.
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: shoplite-signed-by-ci
+spec:
+  images:
+    - glob: "ghcr.io/devendra99sahu/agentic-devsecops-pipeline**"
+  authorities:
+    - name: github-actions-keyless
+      keyless:
+        url: https://fulcio.sigstore.dev
+        identities:
+          - issuer: https://token.actions.githubusercontent.com
+            subjectRegExp: "^https://github.com/[Dd]evendra99sahu/agentic-devsecops-pipeline/.github/workflows/devsecops.yml@refs/heads/main$"
+      ctlog:
+        url: https://rekor.sigstore.dev
+      attestations:
+        - name: must-have-sbom
+          predicateType: https://cyclonedx.org/bom

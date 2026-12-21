@@ -1,0 +1,10 @@
+# Runtime dependencies of the ShopLite demo app.
+# These versions are INTENTIONALLY outdated so the SBOM / vulnerability scan /
+# dependency-update bot have real CVEs to work on. Run
+#   python -m devsecops depbot
+# to see the bot propose patched versions.
+flask==2.2.2
+werkzeug==2.2.2
+jinja2==3.1.2
+requests==2.25.1
+urllib3==1.26.5
